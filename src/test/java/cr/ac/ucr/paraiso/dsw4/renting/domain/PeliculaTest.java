@@ -1,0 +1,28 @@
+package cr.ac.ucr.paraiso.dsw4.renting.domain;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+public class PeliculaTest {
+
+    @Test
+    void whenPeliculaIsCreated_withAllParametersConstructor_thenPeliculaIsNotNull() {
+        //Arrange
+        Genero genero = new Genero(1,"Acción");
+        Actor actor = new Actor(1, "Tom","Cruise");
+        List<Actor> actores = new ArrayList<Actor>();
+        actores.add(actor);
+        Pelicula pelicula;
+        //Act        
+        pelicula = new Pelicula(1, "Misión Imposible", 
+        true, true, genero, actores);   
+        
+        //Assert
+        assertNotNull(pelicula);
+    }
+}
